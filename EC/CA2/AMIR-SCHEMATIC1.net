@@ -1,0 +1,5 @@
+* source AMIR
+V_V1         N00116 0  
++PULSE 0V 5V 0 1us 1us 0.8ms 1ms
+R_R1         N00116 N00171  1k  
+C_C1         0 N00171  10uF  

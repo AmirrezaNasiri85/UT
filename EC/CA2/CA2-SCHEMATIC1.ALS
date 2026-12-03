@@ -1,0 +1,10 @@
+.ALIASES
+V_VCC           VCC(+=VCC -=0 )
+V_VIN           VIN(+=IN -=0 )
+_    HB1(IN1=N00454 IN2=N00457 OUT=N00460 )
+R_HB1_R1          HB1.R1(1=HB1_N00270 2=HB1_N00181 )
+C_HB1_C1          HB1.C1(1=0 2=HB1_N00181 )
+V_HB1_Ä1          HB1.Ä1(+=HB1_N00270 -=0 )
+_    _(VCC=VCC)
+_    _(In=IN)
+.ENDALIASES

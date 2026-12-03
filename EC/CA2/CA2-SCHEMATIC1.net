@@ -1,0 +1,7 @@
+* source CA2
+V_VCC         VCC 0 5Vdc
+V_VIN         IN 0 DC 0 AC 1 STIMULUS=
+R_HB1_R1         HB1_N00270 HB1_N00181  1k  
+C_HB1_C1         0 HB1_N00181  1n  
+V_HB1_Ä1         HB1_N00270 0  
++PULSE 0v 5v 0 1us 1us 0.5ms 1ms

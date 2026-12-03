@@ -1,4 +1,5 @@
-`include "ALU.sv"
+//`include "ALU.sv"
+`include "ALU_synth.v"
 
 `timescale 1ns/1ps
 
@@ -29,7 +30,10 @@ module ALU_test_bench;
         .grt(grt)
     );
 
+    integer start_time, end_time;
     initial begin
+        start_time = $realtime; 
+
         $display("Time | Opcode |      M |      N | Cin |      W | Z N G V Cout");
         $display("---------------------------------------------------------------");
 
@@ -40,7 +44,7 @@ module ALU_test_bench;
         opcodes  = 3'b000;
         #10;
 
-        repeat (20) begin
+        repeat (100000) begin
             M = $random();            
             N = $random();
             carry_in = $random % 2;
@@ -53,7 +57,10 @@ module ALU_test_bench;
 
         #20;
         $display("Simulation Finished.");
+        end_time = $realtime; 
+        $display("Total simulation duration (simulation time units): %0d", end_time - start_time);
         $finish;
+
     end
 
 endmodule

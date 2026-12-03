@@ -1,0 +1,43 @@
+
+**** 12/03/26 16:16:52 ********* PSpice 9.2 (Mar 2000) ******** ID# 1 ********
+
+ ** Profile: "SCHEMATIC1-CA2-Simulation"  [ C:\Users\Amirreza\Documents\GitHub\UT\EC\ca2-SCHEMATIC1-CA2-Simulation.sim ] 
+
+
+ ****     CIRCUIT DESCRIPTION
+
+
+******************************************************************************
+
+
+
+
+** Creating circuit file "ca2-SCHEMATIC1-CA2-Simulation.sim.cir" 
+** WARNING: THIS AUTOMATICALLY GENERATED FILE MAY BE OVERWRITTEN BY SUBSEQUENT SIMULATIONS
+
+*Libraries: 
+* Local Libraries :
+* From [PSPICE NETLIST] section of C:\Program Files\Orcad\PSpice\PSpice.ini file:
+.lib "nom.lib" 
+
+*Analysis directives: 
+.TRAN  0 80ms 0 10us 
+.PROBE V(*) I(*) W(*) D(*) NOISE(*) 
+.INC ".\ca2-SCHEMATIC1.net" 
+
+
+
+**** INCLUDING ca2-SCHEMATIC1.net ****
+* source CA2
+V_VCC         VCC 0 5Vdc
+V_VIN         IN 0 DC 0 AC 1 STIMULUS=
+--------------------------------------$
+ERROR -- missing STIMULUS name
+R_HB1_R1         HB1_N00270 HB1_N00181  1k  
+C_HB1_C1         0 HB1_N00181  1n  
+V_HB1_1         HB1_N00270 0  
++PULSE 0v 5v 0 1us 1us 0.5ms 1ms
+
+**** RESUMING ca2-SCHEMATIC1-CA2-Simulation.sim.cir ****
+.END
+
