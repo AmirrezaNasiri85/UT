@@ -41,26 +41,26 @@ module ALU_2_test_bench;
         #10;
 
         $display("%4t |    %3b | %6d | %6d |   %1b | %6d | %1b %1b %1b %1b    %1b",
-                 $time, opcodes, $signed(M), $signed(N), carry_in,
-                 $signed(W), zer, neg, grt, ovf, carry_out);
+                 $time, opcodes, (M), (N), carry_in,
+                 (W), zer, neg, grt, ovf, carry_out);
 
         M = 16'hFFFD; N = 16'h0001; carry_in = 1'b0; opcodes = 3'b000;
         #10;
         $display("%4t |    %3b | %6d | %6d |   %1b | %6d | %1b %1b %1b %1b    %1b",
-                 $time, opcodes, $signed(M), $signed(N), carry_in,
-                 $signed(W), zer, neg, grt, ovf, carry_out);
+                 $time, opcodes, (M), (N), carry_in,
+                 (W), zer, neg, grt, ovf, carry_out);
 
         M = 16'h7FFF; N = 16'h0000; carry_in = 1'b1; opcodes = 3'b000;
         #10;
         $display("%4t |    %3b | %6d | %6d |   %1b | %6d | %1b %1b %1b %1b    %1b",
-                 $time, opcodes, $signed(M), $signed(N), carry_in,
-                 $signed(W), zer, neg, grt, ovf, carry_out);
+                 $time, opcodes, (M), (N), carry_in,
+                 (W), zer, neg, grt, ovf, carry_out);
 
         M = 16'h0000; N = 16'h8000; carry_in = 1'b0; opcodes = 3'b001;
         #10;
         $display("%4t |    %3b | %6d | %6d |   %1b | %6d | %1b %1b %1b %1b    %1b",
-                 $time, opcodes, $signed(M), $signed(N), carry_in,
-                 $signed(W), zer, neg, grt, ovf, carry_out);
+                 $time, opcodes, (M), (N), carry_in,
+                 (W), zer, neg, grt, ovf, carry_out);
 
         repeat (20) begin
             M = $random;
@@ -70,8 +70,8 @@ module ALU_2_test_bench;
 
             #10;
             $display("%4t |    %3b | %6d | %6d |   %1b | %6d | %1b %1b %1b %1b    %1b",
-                     $time, opcodes, $signed(M), $signed(N), carry_in,
-                     $signed(W), zer, neg, grt, ovf, carry_out);
+                     $time, opcodes, (M), (N), carry_in,
+                     (W), zer, neg, grt, ovf, carry_out);
         end
 
         $display("Simulation Finished at time %0t", $time);
