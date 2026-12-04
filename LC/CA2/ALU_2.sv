@@ -1,6 +1,6 @@
 `include "adder.sv"
 
-module ALU (
+module ALU_2 (
     input  logic [15:0] M, N,
     input  logic carry_in,
     input  logic [2:0] opcodes,
@@ -8,9 +8,9 @@ module ALU (
     output logic zer, neg, grt, ovf, carry_out
 );
     logic [15:0] a1, b1, sum1;
-    logic        cin1, cout1;
+    logic cin1, cout1;
     wire  [15:0] sum2;
-    wire         cout2;
+    wire cout2;
 
     wire [15:0] n_div4  = {{2{N[15]}}, N[15:2]};
     wire [15:0] n_div16 = {{4{N[15]}}, N[15:4]};
@@ -26,8 +26,8 @@ module ALU (
     );
 
     always @(*) begin
-        a1   = 16'b0;
-        b1   = 16'b0;
+        a1 = 16'b0;
+        b1 = 16'b0;
         cin1 = 1'b0;
 
         case (opcodes)

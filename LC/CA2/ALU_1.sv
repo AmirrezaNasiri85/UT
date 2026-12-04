@@ -11,7 +11,7 @@ module ALU_1 (
 
     always @(*) begin
         W = 16'b0;
-        carry_out   = 1'b0;
+        carry_out = 1'b0;
         ovf = 1'b0;
         abs_n = 16'b0;
         div5_mag = 16'b0;

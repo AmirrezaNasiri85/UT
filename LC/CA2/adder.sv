@@ -2,7 +2,7 @@ module adder_1_bit (
     input  logic a, b, carry_in,
     output logic sum, carry_out
 );
-    assign sum       = a ^ b ^ carry_in;
+    assign sum = a ^ b ^ carry_in;
     assign carry_out = (a & b) | (carry_in & (a ^ b));
 endmodule
 
