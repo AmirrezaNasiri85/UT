@@ -1,24 +1,29 @@
-def get_input():
-    numbers_count = int(input())
-    numbers_list: list = list(map(int, input().split()))
+def merge_lists(left_list: list, right_list: list) -> list:
+    final_list = []
+    index_left = 0
+    index_right = 0
 
-    return numbers_list
+    while index_left < len(left_list) and index_right < len(right_list):
+        if left_list[index_left] <= right_list[index_right]:
+            final_list.append(left_list[index_left])
+            index_left += 1
+        else:
+            final_list.append(right_list[index_right])
+            index_right += 1
 
-def main(numbers_list: list):
-    pass
+    final_list.extend(left_list[index_left:])
+    final_list.extend(right_list[index_right:])
 
-def merge_lists(left_list: list, right_list: list):
-    final_list: list = []
+    return final_list
 
-    pass
 
-def merge_sort(numbers_list: list):
-    if len(numbers_list) == 1:
+def merge_sort(numbers_list: list) -> list:
+    if len(numbers_list) <= 1:
         return numbers_list
 
-    mid_index: int = len(numbers_list) / 2
-    left_list = numbers_list[0 : mid_index]
-    right_list = numbers_list[mid_index + 1 : len(numbers_list) - 1]
+    mid_index = len(numbers_list) // 2
+    left_list = numbers_list[:mid_index]
+    right_list = numbers_list[mid_index:]
 
     sorted_left = merge_sort(left_list)
     sorted_right = merge_sort(right_list)
@@ -26,7 +31,28 @@ def merge_sort(numbers_list: list):
     return merge_lists(sorted_left, sorted_right)
 
 
-if __name__ == "__main__":
-    numbers_list = get_input()
+def main_process(numbers_count: int) -> None:
+    input_numbers = list(map(int, input().split()))
 
-    main(numbers_list)
+    given_numbers = []
+    medians = []
+
+    for num in input_numbers[:numbers_count]:
+        given_numbers.append(num)
+
+        sorted_numbers = merge_sort(given_numbers)
+        middle = len(sorted_numbers) // 2
+
+        if len(sorted_numbers) % 2 == 1:
+            median = sorted_numbers[middle]
+        else:
+            median = sorted_numbers[middle - 1]
+
+        medians.append(median)
+
+    print(*(medians))
+
+
+if __name__ == "__main__":
+    numbers_count = int(input())
+    main_process(numbers_count)
