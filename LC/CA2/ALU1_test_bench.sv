@@ -1,7 +1,7 @@
 `timescale 1ns/1ps
 
-`include "ALU_1.sv"
-// `include "ALU_synth.v"
+//`include "ALU_1.sv"
+`include "ALU_1_synth.sv"
 
 module ALU_test_bench;
 

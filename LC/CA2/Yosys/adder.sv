@@ -1,5 +1,5 @@
 module adder_1_bit (
-    input  logic a, b, carry_in, 
+    input  logic a, b, carry_in,
     output logic sum, carry_out
 );
     assign sum = a ^ b ^ carry_in;
@@ -12,19 +12,16 @@ module adder_4_bit (
     output logic [3:0] sum,
     output logic carry_out
 );
-    logic [4:0] carry_holders;
-    assign carry_holders[0] = carry_in;
-    assign carry_out = carry_holders[4];
+    wire [4:0] c;
+    assign c[0] = carry_in;
+    assign carry_out = c[4];
 
     genvar i;
     generate
-        for (i = 0; i < 4; i = i + 1) begin : gen_fa
-            adder_1_bit u_fa (
-                .a(a[i]),
-                .b(b[i]),
-                .carry_in(carry_holders[i]),
-                .sum(sum[i]),
-                .carry_out(carry_holders[i+1])
+        for (i = 0; i < 4; i = i + 1) begin : gen_bit
+            adder_1_bit fa (
+                .a(a[i]), .b(b[i]), .carry_in(c[i]),
+                .sum(sum[i]), .carry_out(c[i+1])
             );
         end
     endgenerate
@@ -36,25 +33,19 @@ module adder_16_bit (
     output logic [15:0] sum,
     output logic carry_out
 );
-    logic [4:0] carry_holders;
-    assign carry_holders[0] = carry_in;
-    assign carry_out = carry_holders[4];
+    wire [4:0] c;
+    assign c[0] = carry_in;
+    assign carry_out = c[4];
 
     genvar i;
     generate
-        for (i = 0; i < 4; i = i + 1) begin : gen_fa4
-            wire [3:0] a_slice = a[4*i + 3 : 4*i];
-            wire [3:0] b_slice = b[4*i + 3 : 4*i];
-            wire [3:0] sum_slice;
-
-            assign sum[4*i + 3 : 4*i] = sum_slice;
-
-            adder_4_bit u_fa4 (
-                .a(a_slice),
-                .b(b_slice),
-                .carry_in(carry_holders[i]),
-                .sum(sum_slice),
-                .carry_out(carry_holders[i+1])
+        for (i = 0; i < 4; i = i + 1) begin : gen_word
+            adder_4_bit fa4 (
+                .a(a[4*i +: 4]),
+                .b(b[4*i +: 4]),
+                .carry_in(c[i]),
+                .sum(sum[4*i +: 4]),
+                .carry_out(c[i+1])
             );
         end
     endgenerate

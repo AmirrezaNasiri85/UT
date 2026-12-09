@@ -1,115 +1,34 @@
-# Compile of adder.sv was successful.
-# Compile of ALU_2.sv was successful.
-# Compile of ALU_1.sv was successful.
-# Compile of ALU_2_test_bench.sv failed with 1 errors.
-# Compile of ALU1_test_bench.sv failed with 1 errors.
-# 5 compiles, 2 failed with 2 errors.
-# Compile of adder.sv was successful.
-# Compile of ALU_2.sv was successful.
-# Compile of ALU_1.sv was successful.
-# Compile of ALU_2_test_bench.sv was successful.
-# Compile of ALU1_test_bench.sv was successful.
-# 5 compiles, 0 failed with no errors.
-vsim -gui work.ALU_test_bench
-# vsim -gui work.ALU_test_bench 
-# Start time: 16:56:38 on Dec 04,2026
+# Compile of mycells.v was successful.
+# Compile of q2n_Synth.v was successful.
+# Compile of tb_alu_bh.sv was successful.
+# 3 compiles, 0 failed with no errors.
+vsim -gui work.tb_alu
+# vsim -gui work.tb_alu 
+# Start time: 06:59:12 on Dec 08,2026
 # Loading sv_std.std
-# Loading work.ALU_test_bench
-# Loading work.ALU_1
-add wave sim:/ALU_test_bench/*
+# Loading work.tb_alu
+# Loading work.alu_behavioral
+add wave -position insertpoint  \
+sim:/tb_alu/zer
+add wave -position insertpoint  \
+sim:/tb_alu/ovf
+add wave -position insertpoint  \
+sim:/tb_alu/outW
+add wave -position insertpoint  \
+sim:/tb_alu/opc
+add wave -position insertpoint  \
+sim:/tb_alu/neg
+add wave -position insertpoint  \
+sim:/tb_alu/inN
+add wave -position insertpoint  \
+sim:/tb_alu/inM
+add wave -position insertpoint  \
+sim:/tb_alu/inC
+add wave -position insertpoint  \
+sim:/tb_alu/grt
 run -all
-# Time | Opcode |      M |      N | Cin |      W | Z N G V Cout
-# ---------------------------------------------------------------
-# 10000 |    000 |      0 |      0 |   0 |      0 | 1 0 0 0    0
-# 20000 |    000 |     -3 |      1 |   0 |     -2 | 0 1 0 0    0
-# 30000 |    000 |  32767 |      0 |   1 | -32768 | 0 1 1 1    0
-# 40000 |    001 |      0 | -32768 |   0 |  -6144 | 0 1 1 0    0
-# 50000 |    011 |  13604 |  24193 |   1 | -24724 | 0 1 0 1    0
-# 60000 |    010 |  31501 | -26227 |   1 |  31502 | 0 0 1 0    0
-# 70000 |    101 |  -7423 | -13043 |   0 |  -4339 | 0 1 1 0    0
-# 80000 |    110 |  22509 |  -2164 |   1 | -22510 | 0 1 1 0    0
-# 90000 |    111 | -31547 | -11606 |   1 |      0 | 1 0 0 0    0
-# 100000 |    110 | -10734 |  -9329 |   0 |  10733 | 0 0 0 0    0
-# 110000 |    101 |  31464 |  20165 |   0 |  32493 | 0 0 1 0    0
-# 120000 |    010 |  22573 |   9829 |   1 |  22574 | 0 0 1 0    0
-# 130000 |    101 |   8832 |   8480 |   0 |   9120 | 0 0 1 0    0
-# 140000 |    011 |  16022 | -18413 |   1 | -17470 | 0 1 1 1    0
-# 150000 |    110 |  -8853 |  10965 |   0 |   8852 | 0 0 0 0    0
-# 160000 |    010 |  -5859 |  29391 |   1 |  -5858 | 0 1 0 0    0
-# 170000 |    010 |   2762 |  19516 |   0 |   2763 | 0 0 0 0    0
-# 180000 |    001 | -19647 |  13528 |   0 | -17110 | 0 1 0 0    0
-# 190000 |    110 |   3563 |  26038 |   0 |  -3564 | 0 1 0 0    0
-# 200000 |    001 |    700 |  -8918 |   1 |   -972 | 0 1 1 0    0
-# 210000 |    010 |  16773 |  21839 |   1 |  16774 | 0 0 0 0    0
-# 220000 |    001 |  12926 |  19221 |   1 |  16530 | 0 0 0 0    0
-# 230000 |    111 |   1890 |  -1204 |   1 |      0 | 1 0 1 0    0
-# 240000 |    100 | -22024 |  24759 |   1 |   8368 | 0 0 0 0    0
-# Simulation Finished at time 240000
-# ** Note: $finish    : C:/Users/Amirreza/Documents/GitHub/UT/LC/CA2/ALU1_test_bench.sv(81)
-#    Time: 240 ns  Iteration: 0  Instance: /ALU_test_bench
-# 1
-# Break in Module ALU_test_bench at C:/Users/Amirreza/Documents/GitHub/UT/LC/CA2/ALU1_test_bench.sv line 81
-vsim -gui work.ALU_2_test_bench
-# End time: 17:06:54 on Dec 04,2026, Elapsed time: 0:10:16
-# Errors: 0, Warnings: 10
-# vsim -gui work.ALU_2_test_bench 
-# Start time: 17:06:54 on Dec 04,2026
-# Loading sv_std.std
-# Loading work.ALU_2_test_bench
-# ** Error: (vsim-3033) Instantiation of 'ALU_2' failed. The design unit was not found.
-#    Time: 0 ps  Iteration: 0  Instance: /ALU_2_test_bench File: C:/Users/Amirreza/Documents/GitHub/UT/LC/CA2/ALU_2_test_bench.sv Line: 20
-#         Searched libraries:
-#             C:/Users/Amirreza/Documents/GitHub/UT/LC/CA2/work
-# Error loading design
-# End time: 17:06:54 on Dec 04,2026, Elapsed time: 0:00:00
-# Errors: 1, Warnings: 1
-# Compile of adder.sv was successful.
-# Compile of ALU_2.sv was successful.
-# Compile of ALU_1.sv was successful.
-# Compile of ALU_2_test_bench.sv was successful.
-# Compile of ALU1_test_bench.sv was successful.
-# 5 compiles, 0 failed with no errors.
-vsim -gui work.ALU_2_test_bench
-# vsim -gui work.ALU_2_test_bench 
-# Start time: 17:07:42 on Dec 04,2026
-# Loading sv_std.std
-# Loading work.ALU_2_test_bench
-# Loading work.ALU_2
-# Loading work.adder_16_bit
-# Loading work.adder_4_bit
-# Loading work.adder_1_bit
-add wave sim:/ALU_2_test_bench/*
-run -all
-# Time | Opcode |      M |      N | Cin |      W | Z N G V Cout
-# ---------------------------------------------------------------
-# 10000 |    000 |      0 |      0 |   0 |      0 | 1 0 0 0    0
-# 20000 |    000 |     -3 |      1 |   0 |     -2 | 0 1 0 0    0
-# 30000 |    000 |  32767 |      0 |   1 | -32768 | 0 1 1 1    0
-# 40000 |    001 |      0 | -32768 |   0 |  -6144 | 0 1 1 0    0
-# 50000 |    011 |  13604 |  24193 |   1 | -24724 | 0 1 0 1    0
-# 60000 |    010 |  31501 | -26227 |   1 |  31502 | 0 0 1 0    0
-# 70000 |    101 |  -7423 | -13043 |   0 |  -4339 | 0 1 1 0    0
-# 80000 |    110 |  22509 |  -2164 |   1 | -22510 | 0 1 1 0    0
-# 90000 |    111 | -31547 | -11606 |   1 |      0 | 1 0 0 0    0
-# 100000 |    110 | -10734 |  -9329 |   0 |  10733 | 0 0 0 0    0
-# 110000 |    101 |  31464 |  20165 |   0 |  32493 | 0 0 1 0    0
-# 120000 |    010 |  22573 |   9829 |   1 |  22574 | 0 0 1 0    0
-# 130000 |    101 |   8832 |   8480 |   0 |   9120 | 0 0 1 0    0
-# 140000 |    011 |  16022 | -18413 |   1 | -17470 | 0 1 1 1    0
-# 150000 |    110 |  -8853 |  10965 |   0 |   8852 | 0 0 0 0    0
-# 160000 |    010 |  -5859 |  29391 |   1 |  -5858 | 0 1 0 0    0
-# 170000 |    010 |   2762 |  19516 |   0 |   2763 | 0 0 0 0    0
-# 180000 |    001 | -19647 |  13528 |   0 | -17110 | 0 1 0 0    0
-# 190000 |    110 |   3563 |  26038 |   0 |  -3564 | 0 1 0 0    0
-# 200000 |    001 |    700 |  -8918 |   1 |   -972 | 0 1 1 0    0
-# 210000 |    010 |  16773 |  21839 |   1 |  16774 | 0 0 0 0    0
-# 220000 |    001 |  12926 |  19221 |   1 |  16530 | 0 0 0 0    0
-# 230000 |    111 |   1890 |  -1204 |   1 |      0 | 1 0 1 0    0
-# 240000 |    100 | -22024 |  24759 |   1 |   8368 | 0 0 0 0    0
-# Simulation Finished at time 240000
-# ** Note: $finish    : C:/Users/Amirreza/Documents/GitHub/UT/LC/CA2/ALU_2_test_bench.sv(78)
-#    Time: 240 ns  Iteration: 0  Instance: /ALU_2_test_bench
-# 1
-# Break in Module ALU_2_test_bench at C:/Users/Amirreza/Documents/GitHub/UT/LC/CA2/ALU_2_test_bench.sv line 78
-# End time: 17:35:18 on Dec 04,2026, Elapsed time: 0:27:36
-# Errors: 0, Warnings: 2
+# ** Note: $stop    : C:/Users/Amirreza/Documents/part1/part1/tb_alu_bh.sv(98)
+#    Time: 1920 ns  Iteration: 0  Instance: /tb_alu
+# Break in Module tb_alu at C:/Users/Amirreza/Documents/part1/part1/tb_alu_bh.sv line 98
+# End time: 07:01:52 on Dec 08,2026, Elapsed time: 0:02:40
+# Errors: 0, Warnings: 5

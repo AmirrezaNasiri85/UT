@@ -3,7 +3,10 @@ def merge_lists(left_list: list, right_list: list) -> list:
     index_left = 0
     index_right = 0
 
-    while index_left < len(left_list) and index_right < len(right_list):
+    len_left: int = len(left_list)
+    len_right: int = len(right_list)
+
+    while index_left < len_left and index_right < len_right:
         if left_list[index_left] <= right_list[index_right]:
             final_list.append(left_list[index_left])
             index_left += 1
