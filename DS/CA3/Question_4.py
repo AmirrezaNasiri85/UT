@@ -25,11 +25,11 @@ movements = [
 ]
 
 def inspect_area(field, row, column, rows_count, columns_count):
-    stack = [(row, column)]
+    tree_stack = [(row, column)]
     field[row][column].visited = True
 
-    while stack:
-        current_row, current_column = stack.pop()
+    while tree_stack:
+        current_row, current_column = tree_stack.pop()
 
         for row_direction, column_direction in movements:
             new_row = current_row + row_direction
@@ -42,7 +42,7 @@ def inspect_area(field, row, column, rows_count, columns_count):
 
                 if neighbor.shape == "." and not neighbor.visited:
                     neighbor.visited = True
-                    stack.append((new_row, new_column))
+                    tree_stack.append((new_row, new_column))
                     
 def sea_counting(field, rows_count, columns_count):
     sea_counts = 0
