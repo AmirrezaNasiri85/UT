@@ -24,8 +24,7 @@ movements = [
     (0, -1)   # Left
 ]
 
-
-def inspect_area(field, row, column):
+def inspect_area(field, row, column, rows_count, columns_count):
     stack = [(row, column)]
     field[row][column].visited = True
 
@@ -36,16 +35,15 @@ def inspect_area(field, row, column):
             new_row = current_row + row_direction
             new_column = current_column + column_direction
 
-            if (0 <= new_row < len(field) and
-                0 <= new_column < len(field[0])):
+            if (0 <= new_row < rows_count and
+                0 <= new_column < columns_count):
 
                 neighbor = field[new_row][new_column]
 
                 if neighbor.shape == "." and not neighbor.visited:
                     neighbor.visited = True
                     stack.append((new_row, new_column))
-
-
+                    
 def sea_counting(field, rows_count, columns_count):
     sea_counts = 0
 
@@ -55,7 +53,7 @@ def sea_counting(field, rows_count, columns_count):
             if (field[row][column].shape == "." and
                 not field[row][column].visited):
 
-                inspect_area(field, row, column)
+                inspect_area(field, row, column, rows_count, columns_count)
                 sea_counts += 1
 
     return sea_counts
