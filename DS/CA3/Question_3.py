@@ -1,20 +1,24 @@
+import heapq
+
+
+# Get inputs.
 def get_input():
-    row, column = map(int, input().split(" "))
+    row_count, column_count = map(int, input().split(" "))
     source_x, source_y = map(int, input().split(" "))
     destination_x, destination_y = map(int, input().split(" "))
+    
+    field: list[list[str]] = []
+    for row in range(row_count):
+        shapes = input().strip()
+        row_filed = [obj for obj in shapes]
+        field.append(row_filed)
+        
+    return (source_x, source_y), (destination_x, destination_y), (field)
 
-    cabels: list = []
-
-    for _ in range(row):
-        input_cabels: list = list(input().split(" "))
-        cabels.append(input_cabels)
-
-    return row, column, source_x, source_y, destination_x, destination_y, cabels
-
-def main(row: int, column: int, source_x: int, source_y: int
-        , destination_x: int, destination_y: int, cabels: list):
+# Main procces.
+def find_best_path(source: tuple, destination: tuple, field: list[list[str]]):
     pass
 
-if __name__ == '__main__':
-    row, column, source_x, source_y, destination_x, destination_y, cabels = get_input()
-    main(row, column, source_x, source_y, destination_x, destination_y, cabels)
+
+if __name__ == "__main__":
+    pass
