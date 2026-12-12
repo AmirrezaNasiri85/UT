@@ -1,37 +1,42 @@
-def merge_lists(left_list: list, right_list: list) -> list:
-    final_list = []
-    index_left = 0
-    index_right = 0
+def merge_lists(numbers, temp, left, mid, right):
+    i = left
+    j = mid
+    k = left
 
-    len_left: int = len(left_list)
-    len_right: int = len(right_list)
-
-    while index_left < len_left and index_right < len_right:
-        if left_list[index_left] <= right_list[index_right]:
-            final_list.append(left_list[index_left])
-            index_left += 1
+    while i < mid and j < right:
+        if numbers[i] <= numbers[j]:
+            temp[k] = numbers[i]
+            i += 1
         else:
-            final_list.append(right_list[index_right])
-            index_right += 1
+            temp[k] = numbers[j]
+            j += 1
 
-    final_list.extend(left_list[index_left:])
-    final_list.extend(right_list[index_right:])
+        k += 1
 
-    return final_list
+    while i < mid:
+        temp[k] = numbers[i]
+        i += 1
+        k += 1
+
+    while j < right:
+        temp[k] = numbers[j]
+        j += 1
+        k += 1
+
+    for ـ in range(left, right):
+        numbers[ـ] = temp[ـ]
 
 
-def merge_sort(numbers_list: list) -> list:
-    if len(numbers_list) <= 1:
-        return numbers_list
+def merge_sort(numbers, temp, left, right):
+    if right - left <= 1:
+        return
 
-    mid_index = len(numbers_list) // 2
-    left_list = numbers_list[:mid_index]
-    right_list = numbers_list[mid_index:]
+    mid = (left + right) // 2
 
-    sorted_left = merge_sort(left_list)
-    sorted_right = merge_sort(right_list)
+    merge_sort(numbers, temp, left, mid)
+    merge_sort(numbers, temp, mid, right)
 
-    return merge_lists(sorted_left, sorted_right)
+    merge_lists(numbers, temp, left, mid, right)
 
 
 def main_process(numbers_count: int) -> None:
@@ -43,18 +48,25 @@ def main_process(numbers_count: int) -> None:
     for num in input_numbers[:numbers_count]:
         given_numbers.append(num)
 
-        sorted_numbers = merge_sort(given_numbers)
-        length_sorted_numbers: int = len(sorted_numbers)
-        middle = length_sorted_numbers // 2
+        temp = [0] * len(given_numbers)
 
-        if length_sorted_numbers % 2 == 1:
-            median = sorted_numbers[middle]
+        merge_sort(
+            given_numbers,
+            temp,
+            0,
+            len(given_numbers)
+        )
+
+        middle = len(given_numbers) // 2
+
+        if len(given_numbers) % 2:
+            median = given_numbers[middle]
         else:
-            median = sorted_numbers[middle - 1]
+            median = given_numbers[middle - 1]
 
         medians.append(median)
 
-    print(*(medians))
+    print(*medians)
 
 
 if __name__ == "__main__":
