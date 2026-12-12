@@ -44,9 +44,10 @@ def main_process(numbers_count: int) -> None:
         given_numbers.append(num)
 
         sorted_numbers = merge_sort(given_numbers)
-        middle = len(sorted_numbers) // 2
+        length_sorted_numbers: int = len(sorted_numbers)
+        middle = length_sorted_numbers // 2
 
-        if len(sorted_numbers) % 2 == 1:
+        if length_sorted_numbers % 2 == 1:
             median = sorted_numbers[middle]
         else:
             median = sorted_numbers[middle - 1]
