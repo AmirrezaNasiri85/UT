@@ -55,7 +55,7 @@ def dijkstra(grid: list, start: tuple, destination: tuple,
 
             if new_dist < dist[new_x][new_y]:
 
-                dist[new_x][] = new_dist
+                dist[new_x][new_y] = new_dist
 
                 heapq.heappush(
                     heap,
